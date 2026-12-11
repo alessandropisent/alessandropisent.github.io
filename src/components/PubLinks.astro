@@ -1,0 +1,16 @@
+---
+// One place for a paper's links, used by the home page and the Publications page.
+import type { Pub } from '../lib/bibtex';
+const { pub } = Astro.props as { pub: Pub };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const has = pub.pdf || pub.dataset || pub.code || pub.doi || pub.url;
+---
+{has && (
+  <p class="links">
+    {pub.pdf && <a href={`${base}${pub.pdf}`}>PDF</a>}
+    {pub.dataset && <a href={pub.dataset}>Dataset</a>}
+    {pub.code && <a href={pub.code}>Code</a>}
+    {pub.doi && <a href={`https://doi.org/${pub.doi}`}>DOI</a>}
+    {pub.url && <a href={pub.url}>Paper page</a>}
+  </p>
+)}

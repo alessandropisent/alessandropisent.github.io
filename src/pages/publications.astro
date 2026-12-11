@@ -3,6 +3,7 @@ import { isOn } from '../lib/sections';
 if (!isOn('publications')) return Astro.redirect(import.meta.env.BASE_URL);
 import Base from '../layouts/Base.astro';
 import { loadPublications } from '../lib/bibtex';
+import PubLinks from '../components/PubLinks.astro';
 const pubs = loadPublications();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -18,13 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <p class="what">{p.title}</p>
             <p class="meta">{p.authors}</p>
             <p class="meta">{p.venue}</p>
-            <p class="links">
-              {p.pdf && <a href={`${base}${p.pdf}`}>PDF</a>}
-              {p.dataset && <a href={p.dataset}>Dataset</a>}
-              {p.code && <a href={p.code}>Code</a>}
-              {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
-              {p.url && <a href={p.url}>Paper page</a>}
-            </p>
+            <PubLinks pub={p} />
             <details><summary>BibTeX</summary><pre>{p.raw}</pre></details>
           </div>
         </li>
