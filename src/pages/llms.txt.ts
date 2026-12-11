@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import profile from '../data/profile.json';
 import { isOn } from '../lib/sections';
 import { loadPublications } from '../lib/bibtex';
+import { allUpdates } from '../lib/updates';
 
 // llms.txt (https://llmstxt.org): a plain-Markdown map of the site for language models.
 // Generated from the same data files as the site, so it never goes stale.
@@ -20,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Home](${url('/')}): who I am and what I work on`,
   ];
   if (isOn('publications')) lines.push(`- [Publications](${url('/publications/')}): papers, with BibTeX`);
+  if (isOn('updates')) lines.push(`- [Updates](${url('/updates/')}): news and recent activity`);
   if (isOn('talks')) lines.push(`- [Talks](${url('/talks/')}): talks and seminars`);
   if (isOn('projects')) lines.push(`- [Projects](${url('/projects/')}): tools and datasets`);
   if (isOn('blog')) lines.push(`- [Blog](${url('/blog/')}): notes on security and language models`);
@@ -28,8 +30,13 @@ export const GET: APIRoute = ({ site }) => {
 
   if (isOn('publications')) {
     lines.push('', '## Publications');
-    for (const p of loadPublications()) lines.push(`- ${p.title} (${p.venue}, ${p.year})${p.url ? `: ${p.url}` : ''}`);
+    for (const p of loadPublications()) lines.push(`- ${p.title} (${p.venue}, ${p.year})${p.pdf ? `: ${url(p.pdf)}` : p.url ? `: ${p.url}` : ''}`);
   }
+  if (isOn('updates') && allUpdates().length > 0) {
+    lines.push('', '## Recent updates');
+    for (const u of allUpdates().slice(0, 5)) lines.push(`- ${u.date}: ${u.text}`);
+  }
+  if (profile.personal.length > 0) lines.push('', `Outside research: ${profile.personal.join(', ')}`);
   lines.push('', '## Elsewhere');
   for (const [k, v] of links) lines.push(`- [${k}](${v})`);
   lines.push(`- Email: ${profile.email}`);

@@ -17,7 +17,6 @@
     "github": "",
     "orcid": ""
   },
-  "news": [],
   "tagline": "Securing systems, and the language models inside them.",
   "location": "Padova, Italy",
   "group": {
@@ -26,5 +25,6 @@
     "url": "https://spritz.math.unipd.it/",
     "institution": "Department of Mathematics, University of Padua"
   },
-  "programme": "Brain, Mind and Computer Science (BMCS)"
+  "programme": "Brain, Mind and Computer Science (BMCS)",
+  "personal": []
 }

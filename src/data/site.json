@@ -1,6 +1,7 @@
 {
   "sections": {
     "publications": true,
+    "updates": true,
     "cv": true,
     "talks": false,
     "projects": false,

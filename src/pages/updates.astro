@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { isOn } from '../lib/sections';
+import { allUpdates } from '../lib/updates';
+if (!isOn('updates')) return Astro.redirect(import.meta.env.BASE_URL);
+const items = allUpdates();
+---
+<Base title="Updates">
+  <main class="shell page">
+    <h1>Updates</h1>
+    <p class="lede">News and recent activity, newest first.</p>
+    {items.length === 0 && <p class="meta">Nothing yet.</p>}
+    <ul class="rows">
+      {items.map((u) => (
+        <li><span class="when">{u.date}</span><div><p class="what" style="font-weight:400">{u.text}</p>{u.link && <p class="links"><a href={u.link}>Read more</a></p>}</div></li>
+      ))}
+    </ul>
+  </main>
+</Base>

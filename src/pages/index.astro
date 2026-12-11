@@ -4,14 +4,16 @@ import SocialLinks from '../components/SocialLinks.astro';
 import profile from '../data/profile.json';
 import { isOn } from '../lib/sections';
 import { loadPublications } from '../lib/bibtex';
+import { allUpdates } from '../lib/updates';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const g = profile.group;
 const pubs = isOn('publications') ? loadPublications().slice(0, 3) : [];
+const recent = isOn('updates') ? allUpdates().slice(0, 3) : [];
 // Blocks below the hero; numbering follows what is actually shown.
 const blocks = [
   profile.interests.length > 0 && 'interests',
   pubs.length > 0 && 'publications',
-  profile.news.length > 0 && 'news',
+  recent.length > 0 && 'updates',
 ].filter(Boolean) as string[];
 const ref = (name: string) => String(blocks.indexOf(name) + 2).padStart(2, '0');
 ---
@@ -22,6 +24,7 @@ const ref = (name: string) => String(blocks.indexOf(name) + 2).padStart(2, '0');
       <h1>{profile.name}</h1>
       <p class="headline">{profile.tagline}</p>
       <p class="bio">{profile.bio}</p>
+      {profile.personal.length > 0 && <p class="outside">Outside research: {profile.personal.join(', ')}</p>}
       <div class="actions">
         {isOn('publications') && <a class="btn primary" href={`${base}/publications`}>Publications</a>}
         {isOn('cv') && <a class="btn" href={`${base}/cv`}>Curriculum vitae</a>}
@@ -63,19 +66,20 @@ const ref = (name: string) => String(blocks.indexOf(name) + 2).padStart(2, '0');
       <div class="block-head"><span class="mono">ref/{ref('publications')}</span><h2>Publications</h2></div>
       <ul class="rows">
         {pubs.map((p) => (
-          <li><span class="when">{p.year}</span><div><p class="what">{p.title}</p><p class="meta">{p.authors}</p><p class="meta">{p.venue}</p></div></li>
+          <li><span class="when">{p.year}</span><div><p class="what">{p.title}</p><p class="meta">{p.authors}</p><p class="meta">{p.venue}</p>{p.pdf && <p class="links"><a href={`${base}${p.pdf}`}>PDF</a></p>}</div></li>
         ))}
       </ul>
       <p class="more"><a href={`${base}/publications`}>All publications</a></p>
     </section>
   )}
 
-  {blocks.includes('news') && (
+  {blocks.includes('updates') && (
     <section class="shell block">
-      <div class="block-head"><span class="mono">ref/{ref('news')}</span><h2>Latest updates</h2></div>
+      <div class="block-head"><span class="mono">ref/{ref('updates')}</span><h2>Latest updates</h2></div>
       <ul class="rows">
-        {profile.news.map((n: any) => <li><span class="when">{n.date}</span><p class="what" style="font-weight:400">{n.text}</p></li>)}
+        {recent.map((u) => <li><span class="when">{u.date}</span><div><p class="what" style="font-weight:400">{u.text}</p>{u.link && <p class="links"><a href={u.link}>Read more</a></p>}</div></li>)}
       </ul>
+      <p class="more"><a href={`${base}/updates`}>All updates</a></p>
     </section>
   )}
 </Base>
@@ -86,6 +90,7 @@ const ref = (name: string) => String(blocks.indexOf(name) + 2).padStart(2, '0');
   h1 { font-size: clamp(44px, 6vw, 72px); line-height: 1.04; letter-spacing: -.03em; }
   .headline { font-size: 24px; line-height: 32px; color: var(--accent); margin: 16px 0 24px; }
   .bio { color: var(--text2); font-size: 18px; line-height: 28px; max-width: 36rem; margin-bottom: 32px; }
+  .outside { color: var(--muted); font-size: 15px; line-height: 24px; margin: -16px 0 32px; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
 
   .visual { position: relative; padding-bottom: 72px; }

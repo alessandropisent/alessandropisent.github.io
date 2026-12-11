@@ -6,7 +6,7 @@ import { isOn } from '../lib/sections';
 import SocialLinks from '../components/SocialLinks.astro';
 const { title, description = profile.bio } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const all: [string, string, any][] = [['Publications', '/publications', 'publications'], ['Talks', '/talks', 'talks'], ['Projects', '/projects', 'projects'],
+const all: [string, string, any][] = [['Publications', '/publications', 'publications'], ['Updates', '/updates', 'updates'], ['Talks', '/talks', 'talks'], ['Projects', '/projects', 'projects'],
   ['Blog', '/blog', 'blog'], ['Community service', '/service', 'service'], ['CV', '/cv', 'cv']];
 const nav = all.filter(([, , key]) => isOn(key));
 const here = Astro.url.pathname;
