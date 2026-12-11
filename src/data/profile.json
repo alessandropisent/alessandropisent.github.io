@@ -1,0 +1,30 @@
+{
+  "name": "Alessandro Pisent",
+  "role": "PhD Student",
+  "affiliation": "University of Padua",
+  "bio": "I am a PhD student in Brain, Mind and Computer Science (BMCS) at the University of Padua, part of the SPRITZ Security and Privacy Research Group, working on cybersecurity and large language models. Before the PhD I was a researcher at CINI, where I co-authored a benchmark of human-written and LLM-generated Italian text and worked on detecting AI-generated text.",
+  "interests": [
+    "Large Language Model applications",
+    "Cybersecurity",
+    "LLM agents security"
+  ],
+  "photo": "photo-placeholder.svg",
+  "email": "alessandro.pisent@phd.unipd.it",
+  "links": {
+    "scholar": "https://scholar.google.com/citations?user=70WtaSoAAAAJ&hl=en",
+    "scopus": "",
+    "linkedin": "https://www.linkedin.com/in/alessandro-pisent/",
+    "github": "",
+    "orcid": ""
+  },
+  "news": [],
+  "tagline": "Securing systems, and the language models inside them.",
+  "location": "Padova, Italy",
+  "group": {
+    "name": "SPRITZ Group",
+    "full": "Security and Privacy Research Group",
+    "url": "https://spritz.math.unipd.it/",
+    "institution": "Department of Mathematics, University of Padua"
+  },
+  "programme": "Brain, Mind and Computer Science (BMCS)"
+}

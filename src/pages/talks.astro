@@ -1,0 +1,20 @@
+---
+import { isOn } from '../lib/sections';
+if (!isOn('talks')) return Astro.redirect(import.meta.env.BASE_URL);
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const talks = (await getCollection('talks')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Talks">
+  <main class="shell page">
+    <h1>Talks</h1>
+    <p class="lede">Conference talks, seminars and posters.</p>
+    {talks.length === 0 && <p class="meta">No talks yet.</p>}
+    <ul class="rows">{talks.map((t) => (
+      <li><span class="when">{t.data.date.toISOString().slice(0, 7)}</span>
+        <div><p class="what">{t.data.title}</p>
+          <p class="meta">{t.data.event}{t.data.location && `, ${t.data.location}`}</p>
+          <p class="links">{t.data.slides && <a href={t.data.slides}>Slides</a>}{t.data.video && <a href={t.data.video}>Video</a>}</p>
+        </div></li>))}</ul>
+  </main>
+</Base>

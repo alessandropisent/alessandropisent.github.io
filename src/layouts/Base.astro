@@ -1,0 +1,113 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import profile from '../data/profile.json';
+import { isOn } from '../lib/sections';
+import SocialLinks from '../components/SocialLinks.astro';
+const { title, description = profile.bio } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all: [string, string, any][] = [['Publications', '/publications', 'publications'], ['Talks', '/talks', 'talks'], ['Projects', '/projects', 'projects'],
+  ['Blog', '/blog', 'blog'], ['Community service', '/service', 'service'], ['CV', '/cv', 'cv']];
+const nav = all.filter(([, , key]) => isOn(key));
+const here = Astro.url.pathname;
+const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.role,
+  affiliation: profile.affiliation, sameAs: Object.values(profile.links).filter(Boolean) };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title === 'Home' ? profile.name : `${title} · ${profile.name}`}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title === 'Home' ? profile.name : `${title} · ${profile.name}`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+  <link rel="alternate" type="text/plain" href={`${base}/llms.txt`} title="llms.txt" />
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+  {isOn('blog') && <link rel="alternate" type="application/rss+xml" title="Blog" href={`${base}/rss.xml`} />}
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <style is:global>
+    :root {
+      color-scheme: dark light;
+      --bg:#0b0d14; --deep:#07080d; --card:#11141c; --raised:#1a1e28;
+      --text:#eef0f5; --text2:#a3a9b8; --muted:#7a8296; --line:rgba(238,240,245,.08);
+      --accent:#f5a524; --on-accent:#1a1200;
+      --sans:'Geist Variable', system-ui, sans-serif; --mono:'Geist Mono Variable', ui-monospace, Menlo, monospace;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f5f7fa; --deep:#eceff4; --card:#ffffff; --raised:#eceff4; --text:#111827; --text2:#4b5565; --muted:#6b7487;
+        --line:rgba(17,24,39,.1); --accent:#b45309; --on-accent:#ffffff; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/24px var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease); }
+    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { font-weight: 500; margin: 0; }
+    p { margin: 0; }
+    .shell { max-width: 80rem; margin: 0 auto; padding: 0 32px; }
+    .mono { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); }
+
+    .topbar { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .topbar .shell { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    .wordmark { font-weight: 500; font-size: 16px; text-decoration: none; }
+    .topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .topbar nav a { padding: 8px 12px; border-radius: 8px; color: var(--text2); text-decoration: none; font-size: 14px; line-height: 20px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+    .topbar nav a:hover { background: var(--raised); color: var(--text); }
+    .topbar nav a[aria-current] { background: var(--raised); color: var(--text); }
+
+    .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); background: var(--raised); color: var(--text); transition: background-color 150ms var(--ease), transform 120ms var(--ease); }
+    .btn:hover { color: var(--text); background: var(--card); }
+    .btn:active { transform: scale(.98); }
+    .btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+    .btn.primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+
+    .page { padding-top: 64px; padding-bottom: 96px; }
+    .page > h1 { font-size: 36px; line-height: 40px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .page > .lede { color: var(--text2); margin-bottom: 48px; max-width: 36rem; }
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 56rem; }
+    .rows > li { padding: 24px 0; border-bottom: 1px solid var(--line); margin: 0; display: grid; grid-template-columns: 6rem 1fr; gap: 24px; }
+    .rows .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
+    .rows .what { font-size: 18px; line-height: 24px; font-weight: 500; margin-bottom: 4px; }
+    .rows .meta { color: var(--text2); font-size: 14px; line-height: 20px; }
+    .rows .links { margin-top: 8px; font-size: 14px; }
+    .rows .links a { margin-right: 16px; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 8px; }
+    details pre { overflow-x: auto; font: 12px/18px var(--mono); background: var(--card); padding: 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--text2); }
+    .prose { max-width: 44rem; }
+    .prose p { margin-bottom: 16px; }
+
+    footer.site { border-top: 1px solid var(--line); background: var(--deep); }
+    footer.site .shell { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 32px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) {
+      .shell { padding: 0 20px; } .topbar .shell { height: auto; padding-top: 12px; padding-bottom: 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .rows > li { grid-template-columns: 1fr; gap: 4px; } .page { padding-top: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <a class="wordmark" href={`${base}/`}>{profile.name}</a>
+      <nav aria-label="Main">
+        {nav.map(([label, href]) => <a href={`${base}${href}`} aria-current={here.startsWith(`${base}${href}`) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <slot />
+  <footer class="site">
+    <div class="shell">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <SocialLinks />
+    </div>
+  </footer>
+</body>
+</html>

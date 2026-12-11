@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+cv/*.aux
+cv/*.log
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.out
+cv/*.bbl
+cv/*.blg
+cv/*.synctex.gz

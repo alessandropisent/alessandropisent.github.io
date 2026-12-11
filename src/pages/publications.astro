@@ -1,0 +1,30 @@
+---
+import { isOn } from '../lib/sections';
+if (!isOn('publications')) return Astro.redirect(import.meta.env.BASE_URL);
+import Base from '../layouts/Base.astro';
+import { loadPublications } from '../lib/bibtex';
+const pubs = loadPublications();
+---
+<Base title="Publications">
+  <main class="shell page">
+    <h1>Publications</h1>
+    <p class="lede">Papers, newest first, each with its BibTeX.</p>
+    <ul class="rows">
+      {pubs.map((p) => (
+        <li>
+          <span class="when">{p.year}</span>
+          <div>
+            <p class="what">{p.title}</p>
+            <p class="meta">{p.authors}</p>
+            <p class="meta">{p.venue}</p>
+            <p class="links">
+              {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
+              {p.url && <a href={p.url}>Paper page</a>}
+            </p>
+            <details><summary>BibTeX</summary><pre>{p.raw}</pre></details>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

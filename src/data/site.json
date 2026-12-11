@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "publications": true,
+    "cv": true,
+    "talks": false,
+    "projects": false,
+    "blog": false,
+    "service": false
+  }
+}

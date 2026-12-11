@@ -1,0 +1,14 @@
+---
+import { isOn } from '../lib/sections';
+if (!isOn('cv')) return Astro.redirect(import.meta.env.BASE_URL);
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="CV">
+  <main class="shell page">
+    <h1>Curriculum vitae</h1>
+    <p class="lede">Compiled from LaTeX.</p>
+    <p style="margin-bottom:24px"><a class="btn primary" href={`${base}/cv.pdf`} download>Download PDF</a></p>
+    <iframe src={`${base}/cv.pdf`} title="CV preview" style="width:100%;max-width:56rem;height:80vh;border:1px solid var(--line);border-radius:16px;background:var(--card)"></iframe>
+  </main>
+</Base>

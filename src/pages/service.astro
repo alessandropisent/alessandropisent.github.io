@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { isOn } from '../lib/sections';
+import service from '../data/service.json';
+if (!isOn('service')) return Astro.redirect(import.meta.env.BASE_URL);
+const kinds = ['Reviewer', 'Program committee', 'Organiser'];
+const groups = kinds
+  .map((k) => ({ kind: k, items: (service as any[]).filter((e) => e.kind === k).sort((a, b) => b.year - a.year) }))
+  .filter((g) => g.items.length > 0);
+---
+<Base title="Community service">
+  <main class="shell page">
+    <h1>Community service</h1>
+    <p class="lede">Reviewing and organising work for the research community.</p>
+    {groups.length === 0 && <p class="meta">Nothing listed yet.</p>}
+    {groups.map((g) => (
+      <section style="margin-bottom:40px">
+        <h2 style="font-size:20px;line-height:24px;margin-bottom:16px">{g.kind}</h2>
+        <ul class="rows">{g.items.map((e: any) => (
+          <li><span class="when">{e.year}</span><div><p class="what">{e.venue}</p>{e.role && <p class="meta">{e.role}</p>}</div></li>
+        ))}</ul>
+      </section>
+    ))}
+  </main>
+</Base>

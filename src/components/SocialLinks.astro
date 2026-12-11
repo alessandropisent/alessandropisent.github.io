@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import profile from '../data/profile.json';
+const meta: Record<string, [string, string]> = {
+  scholar: ['Google Scholar', 'scholar'], scopus: ['Scopus', 'link'], linkedin: ['LinkedIn', 'linkedin'],
+  github: ['GitHub', 'github'], orcid: ['ORCID', 'link'],
+};
+const links = Object.entries(profile.links).filter(([, v]) => v);
+---
+<ul class="social">
+  {links.map(([k, v]) => <li><a href={v} rel="me noopener"><Icon name={meta[k]?.[1] ?? 'link'} />{meta[k]?.[0] ?? k}</a></li>)}
+  <li><a href={`mailto:${profile.email}`}><Icon name="mail" />Email</a></li>
+</ul>
+<style>
+  .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; line-height: 20px; }
+  .social li { margin: 0; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; color: var(--text2); text-decoration: none; transition: color 150ms var(--ease); }
+  .social a:hover { color: var(--accent); }
+</style>

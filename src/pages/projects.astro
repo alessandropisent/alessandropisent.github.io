@@ -1,0 +1,18 @@
+---
+import { isOn } from '../lib/sections';
+if (!isOn('projects')) return Astro.redirect(import.meta.env.BASE_URL);
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+---
+<Base title="Projects">
+  <main class="shell page">
+    <h1>Projects</h1>
+    <p class="lede">Tools, datasets and experiments.</p>
+    {projects.length === 0 && <p class="meta">No projects yet.</p>}
+    <ul class="rows">{projects.map((p) => (
+      <li><span class="when">{p.data.year ?? ''}</span>
+        <div><p class="what">{p.data.title}</p><p class="meta">{p.data.summary}</p>
+          <p class="links">{p.data.code && <a href={p.data.code}>Code</a>}{p.data.link && <a href={p.data.link}>Link</a>}</p></div></li>))}</ul>
+  </main>
+</Base>

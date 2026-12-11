@@ -1,0 +1,18 @@
+---
+import { isOn } from '../../lib/sections';
+if (!isOn('blog')) return Astro.redirect(import.meta.env.BASE_URL);
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Blog">
+  <main class="shell page">
+    <h1>Blog</h1>
+    <p class="lede">Notes on security and language models.</p>
+    {posts.length === 0 && <p class="meta">No posts yet.</p>}
+    <ul class="rows">{posts.map((p) => (
+      <li><span class="when">{p.data.date.toISOString().slice(0, 10)}</span>
+        <div><p class="what"><a href={`${base}/blog/${p.id}`}>{p.data.title}</a></p>{p.data.summary && <p class="meta">{p.data.summary}</p>}</div></li>))}</ul>
+  </main>
+</Base>
