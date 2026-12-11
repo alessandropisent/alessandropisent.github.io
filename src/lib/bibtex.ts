@@ -12,7 +12,7 @@ function init() {
 
 export interface Pub {
   key: string; title: string; authors: string; venue: string;
-  year: number; doi?: string; url?: string; pdf?: string; raw: string;
+  year: number; doi?: string; url?: string; pdf?: string; dataset?: string; code?: string; raw: string;
 }
 
 const field = (e: any, k: string): string | undefined => {
@@ -36,6 +36,9 @@ export function loadPublications(): Pub[] {
       year: Number(field(e, 'year') ?? 0),
       doi: field(e, 'doi'),
       url: field(e, 'url'),
+      // Optional extra links: add `dataset = {https://huggingface.co/datasets/...}` and/or `code = {https://github.com/...}`.
+      dataset: field(e, 'dataset'),
+      code: field(e, 'code'),
       // Drop the PDF in public/papers/<key>.pdf and the link appears; no BibTeX edit needed.
       pdf: fs.existsSync(`public/papers/${e.key}.pdf`) ? `/papers/${e.key}.pdf` : undefined,
       raw: (e.input as string | undefined)?.trim() ?? '',

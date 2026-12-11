@@ -20,6 +20,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <p class="meta">{p.venue}</p>
             <p class="links">
               {p.pdf && <a href={`${base}${p.pdf}`}>PDF</a>}
+              {p.dataset && <a href={p.dataset}>Dataset</a>}
+              {p.code && <a href={p.code}>Code</a>}
               {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI</a>}
               {p.url && <a href={p.url}>Paper page</a>}
             </p>
